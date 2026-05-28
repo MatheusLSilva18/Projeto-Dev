@@ -8,7 +8,7 @@ import string
 
 class ShoppingCartStack:
     """Implementa o carrinho de compras usando o conceito de Pilha (LIFO)."""
-    def __init__(self):
+    def _init_(self):
         self._items = []
         self._total_price = 0.0  # Armazena o valor somado na memória
 
@@ -46,13 +46,13 @@ class ShoppingCartStack:
         print("\n--- Conteúdo do Carrinho ---")
         for i, item in enumerate(self._items, 1):
             print(f"{i}. {item['name']} (ID: {item['id']}, Preço: R${item['price']:.2f})")
-        print(f"** TOTAL ACUMULADO: R${self._total_price:.2f} **")
+        print(f"* TOTAL ACUMULADO: R${self._total_price:.2f} *")
         print("----------------------------")
 
 
 class KitchenQueue:
     """Implementa a fila da cozinha usando deque (FIFO)."""
-    def __init__(self):
+    def _init_(self):
         self._orders = deque()
 
     def add_order(self, order_id, items, total_paid):
@@ -85,7 +85,7 @@ class KitchenQueue:
 
 class ProductBST:
     """Árvore Binária de Busca para indexar e ordenar produtos por preço."""
-    def __init__(self):
+    def _init_(self):
         self.root = None
 
     def insert(self, product):
@@ -98,7 +98,7 @@ class ProductBST:
 # =====================================================================
 
 class DeliverySystem:
-    def __init__(self, menu_items):
+    def _init_(self, menu_items):
         self.menu_dict = {item['id']: item for item in menu_items}
         self.shopping_cart = ShoppingCartStack()
         self.kitchen_queue = KitchenQueue()
@@ -215,7 +215,7 @@ class DeliverySystem:
 # =====================================================================
 # 3. EXECUÇÃO DO SISTEMA
 # =====================================================================
-if __name__ == "__main__":
+if _name_ == "_main_":
     menu_data = [
         {"id": "P001", "name": "Pizza Margherita", "price": 45.00},
         {"id": "P002", "name": "Lasanha Bolonhesa", "price": 55.00},
